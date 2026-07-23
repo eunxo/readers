@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>등대독서회 - (주)제주비 사내 독서 네트워크</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Noto Sans KR & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#0B192C',
+                            900: '#030A16',
+                            950: '#01040A'
+                        },
+                        ocean: {
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                            700: '#0369A1'
+                        },
+                        amber: {
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'beam-pulse': 'beamPulse 4s infinite ease-in-out',
+                        'float': 'float 3s infinite ease-in-out',
+                    },
+                    keyframes: {
+                        beamPulse: {
+                            '0%, 100%': { opacity: 0.25, transform: 'rotate(-5deg) scale(0.98)' },
+                            '50%': { opacity: 0.6, transform: 'rotate(5deg) scale(1.02)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background-color: #030A16;
+            color: #E2E8F0;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-nav {
+            background: rgba(3, 10, 22, 0.85);
+            backdrop-filter: blur(16px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #7DD3FC 0%, #38BDF8 50%, #FACC15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-amber {
+            background: linear-gradient(135deg, #FEF08A 0%, #FACC15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .light-glow {
+            box-shadow: 0 0 50px rgba(56, 189, 248, 0.25);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0, 1, 0, 1), padding 0.3s ease;
+        }
+        .accordion-content.open {
+            max-height: 500px;
+            transition: max-height 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ocean-500 selection:text-white">
+
+    <!-- Header / Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4 glass-nav border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-ocean-600 to-amber-400 p-0.5 shadow-lg group-hover:scale-105 transition-transform duration-300">
+                    <div class="w-full h-full bg-navy-900 rounded-[10px] flex items-center justify-center text-amber-400">
+                        <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2l-2 4h4l-2-4z"/>
+                            <path d="M9 6h6l1 6H8l1-6z"/>
+                            <path d="M8 12h8l1.5 8H6.5L8 12z"/>
+                            <path d="M5 20h14v2H5v-2z"/>
+                            <path d="M6 8l-3-1M18 8l3-1"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5">
+                        등대독서회 <span class="text-xs px-2 py-0.5 rounded-full bg-ocean-500/20 text-ocean-400 border border-ocean-500/30 font-medium">(주)제주비</span>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-amber-400 transition-colors">소개</a>
+                <a href="#schedule" class="hover:text-amber-400 transition-colors">모임안내</a>
+                <a href="#agenda" class="hover:text-amber-400 transition-colors">타임라인</a>
+                <a href="#benefits" class="hover:text-amber-400 transition-colors">혜택</a>
+                <a href="#ai-lounge" class="text-amber-400 font-bold flex items-center gap-1.5 hover:text-amber-300 transition-colors">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> AI 북라운지
+                </a>
+                <a href="#faq" class="hover:text-amber-400 transition-colors">FAQ</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden md:block">
+                <a href="#apply" class="relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-navy-950 bg-gradient-to-r from-amber-400 to-amber-300 rounded-xl shadow-lg shadow-amber-400/20 hover:shadow-amber-400/40 hover:scale-105 active:scale-95 transition-all duration-200">
+                    <i class="fa-solid fa-paper-plane mr-2 text-xs"></i>
+                    동호회 가입하기
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobileMenuBtn" aria-label="메뉴 열기" class="md:hidden text-slate-300 hover:text-white p-2 rounded-lg focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-navy-900/95 border-b border-slate-800 px-4 pt-4 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-slate-300 hover:text-amber-400 font-medium">소개</a>
+            <a href="#schedule" class="block py-2 text-slate-300 hover:text-amber-400 font-medium">모임안내</a>
+            <a href="#agenda" class="block py-2 text-slate-300 hover:text-amber-400 font-medium">타임라인</a>
+            <a href="#benefits" class="block py-2 text-slate-300 hover:text-amber-400 font-medium">혜택</a>
+            <a href="#ai-lounge" class="block py-2 text-amber-400 font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> AI 북라운지
+            </a>
+            <a href="#faq" class="block py-2 text-slate-300 hover:text-amber-400 font-medium">FAQ</a>
+            <a href="#apply" class="block w-full text-center py-3 mt-2 text-navy-950 font-bold bg-amber-400 rounded-xl shadow-md">
+                동호회 가입하기
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen pt-32 pb-20 flex items-center overflow-hidden">
+        <!-- Background Light and Sea Graphics -->
+        <div class="absolute inset-0 pointer-events-none">
+            <!-- Ocean Ambient Light -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-ocean-600/15 rounded-full blur-[120px]"></div>
+            <div class="absolute top-1/3 right-10 w-[350px] h-[350px] bg-amber-500/10 rounded-full blur-[100px]"></div>
+            
+            <!-- Simulated Lighthouse Beam Animation -->
+            <div class="absolute top-10 right-1/4 w-[800px] h-[400px] bg-gradient-to-l from-transparent via-amber-300/10 to-amber-400/25 origin-right animate-beam-pulse pointer-events-none opacity-40 blur-md transform -rotate-12"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Hero Copy -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ocean-500/10 border border-ocean-500/30 text-ocean-400 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                        (주)제주비 임직원 사내 자율 독서 네트워크
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+                        어두운 바다를 밝히는 <br class="hidden sm:inline"/>
+                        <span class="text-gradient">등대처럼</span>, <br class="sm:hidden"/>
+                        책 한 권으로 <br class="hidden sm:inline"/>
+                        <span class="text-gradient-amber">삶의 길을 밝힙니다.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 font-normal max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        부서와 직급의 경계를 넘어 매주 금요일 점심시간에 만나는 따뜻한 교류의 장. <br class="hidden sm:inline"/>
+                        책 속의 지혜를 업무와 삶에 녹여내는 특별한 성장의 여정에 당신을 초대합니다.
+                    </p>
+
+                    <!-- Hero CTAs & Quick Info -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#apply" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-bold text-navy-950 bg-gradient-to-r from-amber-400 to-amber-300 rounded-2xl shadow-xl shadow-amber-400/20 hover:shadow-amber-400/40 hover:scale-105 active:scale-95 transition-all">
+                            지금 바로 신청하기
+                            <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                        <a href="#about" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 text-base font-semibold text-slate-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 rounded-2xl transition-all">
+                            동호회 더 알아보기
+                        </a>
+                    </div>
+
+                    <!-- Key stats pill -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl font-bold text-white">매주 금</p>
+                            <p class="text-xs text-slate-400 mt-1">11:00 ~ 13:00</p>
+                        </div>
+                        <div class="border-l border-slate-800 pl-4">
+                            <p class="text-2xl font-bold text-amber-400">100%</p>
+                            <p class="text-xs text-slate-400 mt-1">도서비 지원</p>
+                        </div>
+                        <div class="border-l border-slate-800 pl-4">
+                            <p class="text-2xl font-bold text-ocean-400">사내 Lounge</p>
+                            <p class="text-xs text-slate-400 mt-1">등대 라운지</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual lighthouse Card -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-md glass-card rounded-3xl p-8 light-glow border border-ocean-500/20 animate-float">
+                        <!-- Top Tag -->
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 text-xl">
+                                    <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2l-2 4h4l-2-4z"/>
+                                        <path d="M9 6h6l1 6H8l1-6z"/>
+                                        <path d="M8 12h8l1.5 8H6.5L8 12z"/>
+                                        <path d="M5 20h14v2H5v-2z"/>
+                                        <path d="M6 8l-3-1M18 8l3-1"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-white font-bold">이달의 정기 모임</h3>
+                                    <p class="text-xs text-slate-400">이번 달 함께 읽는 책</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 text-xs rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">모집 중</span>
+                        </div>
+
+                        <!-- Book Graphic Display -->
+                        <div class="my-6 p-5 rounded-2xl bg-navy-900/90 border border-slate-800 flex items-center gap-4">
+                            <div class="w-16 h-24 bg-gradient-to-br from-ocean-600 to-navy-800 rounded-lg shadow-md border border-ocean-400/30 flex-shrink-0 flex flex-col justify-between p-2">
+                                <i class="fa-solid fa-book-bookmark text-amber-400 text-xs"></i>
+                                <span class="text-[9px] text-slate-300 font-bold leading-tight">리더의 질문법</span>
+                                <span class="text-[7px] text-slate-400">(주)제주비</span>
+                            </div>
+                            <div class="space-y-1.5">
+                                <span class="text-[11px] font-semibold text-ocean-400">지정도서 모임</span>
+                                <h4 class="text-sm font-bold text-white leading-snug">질문이 바꾸는 조직의 문화</h4>
+                                <p class="text-xs text-slate-400">비즈니스 대화법과 수평적 리더십 탐구</p>
+                                <div class="pt-1 flex items-center gap-2 text-xs text-slate-300">
+                                    <i class="fa-regular fa-clock text-amber-400"></i>
+                                    <span>이번 주 금요일 11:00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quote Pill -->
+                        <div class="p-3.5 rounded-xl bg-ocean-950/60 border border-ocean-800/50 text-xs text-slate-300 italic flex items-start gap-2.5">
+                            <i class="fa-solid fa-quote-left text-amber-400 text-sm mt-0.5"></i>
+                            <span>"혼자 읽으면 지나칠 질문들이, 함께 읽으면 유용한 가치로 재탄생합니다."</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative bg-navy-900/60 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Brand Story & Value</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    왜 <span class="text-gradient">등대독서회</span>에 함께해야 할까요?
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    단순히 책을 읽는 동호회가 아닙니다. 일상 속에서 지적 자극을 채우고, 
+                    서로의 생각에 귀 기울이며 함께 성장의 방향을 찾아가는 공간입니다.
+                </p>
+            </div>
+
+            <!-- 3 Core Value Cards -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1: Insight -->
+                <div class="glass-card rounded-3xl p-8 hover:border-ocean-500/50 transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-14 h-14 rounded-2xl bg-ocean-500/10 border border-ocean-500/30 flex items-center justify-center text-ocean-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <span class="text-xs font-bold text-ocean-400 uppercase tracking-wider">Insight</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-3">밝은 인사이트</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        비즈니스와 인문학의 통찰을 연계합니다. 책 속 지식을 통해 직무적 고민의 해답을 얻고, 새로워진 시각으로 일상을 새롭게 바라봅니다.
+                    </p>
+                </div>
+
+                <!-- Card 2: Connection -->
+                <div class="glass-card rounded-3xl p-8 hover:border-amber-400/50 transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Connection</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-3">따뜻한 연결</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        부서와 직급이라는 단단한 벽을 넘어섭니다. 책이라는 공통 주제로 서로를 이해하고, 평등하고 수평적인 대화를 이어나갑니다.
+                    </p>
+                </div>
+
+                <!-- Card 3: Growth -->
+                <div class="glass-card rounded-3xl p-8 hover:border-emerald-400/50 transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Growth</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-3">꾸준한 성장</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        바쁜 일상 속에서도 매주 금요일 점심시간 2시간의 독서 습관을 지속합니다. 꾸준함이 모여 당신을 더 단단하게 만듭니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule & Information Section -->
+    <section id="schedule" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Info Left Intro -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-ocean-400">Schedule & Info</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-snug">
+                        등대독서회 <br/>
+                        <span class="text-gradient">모임 안내 개요</span>
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        매주 금요일 정기 모임으로 운영되며, 부담 없이 참여하실 수 있도록 사내 장소 제공 및 맛있는 점심 식사가 함께 지원됩니다.
+                    </p>
+                    
+                    <div class="p-4 rounded-2xl bg-ocean-950/80 border border-ocean-800/80 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-400 text-navy-950 flex items-center justify-center text-lg font-bold flex-shrink-0">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                        <p class="text-xs text-slate-300">
+                            <strong class="text-white block font-semibold">점심 연계 모임</strong>
+                            샌드위치, 샐러드 및 음료가 모임 시간 동안 무료로 준비됩니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Info Key-Value Cards Grid -->
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+                    
+                    <!-- Item 1: Target -->
+                    <div class="glass-card p-6 rounded-2xl space-y-3 border-l-4 border-l-ocean-500">
+                        <div class="text-ocean-400 text-xl">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">참가 대상</h4>
+                        <p class="text-lg font-bold text-white">(주)제주비 임직원 누구나</p>
+                        <p class="text-xs text-slate-400">신입사원부터 경영진까지 책을 사랑하는 임직원 모두 환영합니다.</p>
+                    </div>
+
+                    <!-- Item 2: Schedule -->
+                    <div class="glass-card p-6 rounded-2xl space-y-3 border-l-4 border-l-amber-400">
+                        <div class="text-amber-400 text-xl">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">정기 모임</h4>
+                        <p class="text-lg font-bold text-white">매주 금요일 11:00 ~ 13:00</p>
+                        <p class="text-xs text-slate-400">주 1회 2시간 진행 (점심 식사 포함)</p>
+                    </div>
+
+                    <!-- Item 3: Location -->
+                    <div class="glass-card p-6 rounded-2xl space-y-3 border-l-4 border-l-emerald-400">
+                        <div class="text-emerald-400 text-xl">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">모임 장소</h4>
+                        <p class="text-lg font-bold text-white">사내 등대 라운지 (Lighthouse Lounge)</p>
+                        <p class="text-xs text-slate-400">본사 3층에 위치한 아늑하고 독립된 독서 공간</p>
+                    </div>
+
+                    <!-- Item 4: Method -->
+                    <div class="glass-card p-6 rounded-2xl space-y-3 border-l-4 border-l-purple-400">
+                        <div class="text-purple-400 text-xl">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">진행 방식</h4>
+                        <p class="text-lg font-bold text-white">발제 & 자율 토론</p>
+                        <p class="text-xs text-slate-400">월 1권 지정도서 완독 후 솔직한 인사이트 공유</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Large Featured Photo Banner for Schedule / Meeting Space -->
+            <div class="glass-card rounded-3xl p-3 sm:p-5 border border-ocean-500/30 overflow-hidden light-glow">
+                <div class="relative rounded-2xl overflow-hidden group">
+                    <img src="55410660511_5482b6c02f.jpg" 
+                         alt="등대독서회 모임 현장 및 등대 라운지" 
+                         class="w-full h-80 sm:h-96 md:h-[450px] object-cover group-hover:scale-105 transition-transform duration-700"
+                         onerror="this.onerror=null; this.src='https://placehold.co/1000x546/0F172A/38BDF8?text=%EB%93%B1%EB%8C%80%EB%9D%BC%EC%9B%B4%EC%A7%80+%EB%AA%A8%EC%9E%84+%ED%98%84%EC%9E%A5';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent"></div>
+                    <div class="absolute bottom-0 inset-x-0 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div class="space-y-2 max-w-2xl">
+                            <span class="px-3 py-1 text-xs rounded-full bg-amber-400 text-navy-950 font-bold inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-dot"></i> (주)제주비 본사 3층 등대 라운지 현장
+                            </span>
+                            <h3 class="text-2xl sm:text-3xl font-black text-white leading-tight">따뜻한 온기와 지성이 함께하는 등대독서회 모임 현장</h3>
+                            <p class="text-xs sm:text-sm text-slate-300">
+                                편안하고 자유로운 분위기 속에서 책과 함께 깊은 인사이트를 공유하는 사내 전용 소통 공간입니다.
+                            </p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <a href="#apply" class="inline-flex items-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 text-navy-950 font-extrabold text-sm shadow-xl hover:scale-105 active:scale-95 transition-all">
+                                동호회 참여 신청 <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Weekly Agenda Section (Vertical Timeline) -->
+    <section id="agenda" class="py-24 bg-navy-900/60 border-y border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">2-Hour Meeting Flow</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    정기 모임 타임라인
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    알차고 밀도 높은 2시간! 등대독서회의 정기 모임은 다음과 같이 알차게 진행됩니다.
+                </p>
+            </div>
+
+            <!-- Vertical Timeline Wrapper -->
+            <div class="relative border-l-2 border-ocean-500/30 ml-4 sm:ml-32 space-y-12">
+                
+                <!-- Timeline Item 1 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <!-- Dot Marker -->
+                    <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-navy-950 border-2 border-ocean-400 flex items-center justify-center text-ocean-400 group-hover:scale-125 group-hover:bg-ocean-500 group-hover:text-white transition-all shadow-lg">
+                        <i class="fa-solid fa-cookie-bite text-xs"></i>
+                    </div>
+                    <!-- Time Label (Desktop Left Floating) -->
+                    <div class="sm:absolute sm:-left-32 sm:top-2 text-amber-400 font-extrabold text-base mb-1 sm:mb-0 sm:text-right sm:w-24">
+                        11:00 ~ 11:10
+                    </div>
+                    <!-- Content Card -->
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-white">Warm-up & 웰컴 간식</h3>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">10 mins</span>
+                        </div>
+                        <p class="text-sm text-slate-300">
+                            갓 준비된 샌드위치와 음료를 즐기며 한 주 동안의 근황과 가벼운 아이스 브레이킹을 나눕니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-navy-950 border-2 border-amber-400 flex items-center justify-center text-amber-400 group-hover:scale-125 group-hover:bg-amber-400 group-hover:text-navy-950 transition-all shadow-lg">
+                        <i class="fa-solid fa-comments text-xs"></i>
+                    </div>
+                    <div class="sm:absolute sm:-left-32 sm:top-2 text-amber-400 font-extrabold text-base mb-1 sm:mb-0 sm:text-right sm:w-24">
+                        11:10 ~ 12:00
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl border border-amber-400/20">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-white">발제 & 주요 토론</h3>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300">50 mins</span>
+                        </div>
+                        <p class="text-sm text-slate-300">
+                            이달의 지정도서를 바탕으로 발제자가 제시하는 핵심 키워드에 대해 인상 깊었던 문장과 생각을 자율적으로 토론합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-navy-950 border-2 border-emerald-400 flex items-center justify-center text-emerald-400 group-hover:scale-125 group-hover:bg-emerald-400 group-hover:text-navy-950 transition-all shadow-lg">
+                        <i class="fa-solid fa-compass text-xs"></i>
+                    </div>
+                    <div class="sm:absolute sm:-left-32 sm:top-2 text-amber-400 font-extrabold text-base mb-1 sm:mb-0 sm:text-right sm:w-24">
+                        12:00 ~ 12:40
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-white">인사이트 도출</h3>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">40 mins</span>
+                        </div>
+                        <p class="text-sm text-slate-300">
+                            책에서 얻은 교훈을 (주)제주비의 실제 업무 프로젝트나 개인의 삶의 방식에 어떻게 적용할 수 있을지 실질적인 액션 플랜을 나눕니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-navy-950 border-2 border-purple-400 flex items-center justify-center text-purple-400 group-hover:scale-125 group-hover:bg-purple-400 group-hover:text-navy-950 transition-all shadow-lg">
+                        <i class="fa-solid fa-flag-checkered text-xs"></i>
+                    </div>
+                    <div class="sm:absolute sm:-left-32 sm:top-2 text-amber-400 font-extrabold text-base mb-1 sm:mb-0 sm:text-right sm:w-24">
+                        12:40 ~ 13:00
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-white">회고 & 마무리</h3>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">20 mins</span>
+                        </div>
+                        <p class="text-sm text-slate-300">
+                            오늘 모임의 한 줄 소감을 나누고, 다음 정기 모임 일정 및 안내사항을 확인한 후 단체 사진 촬영과 함께 모임을 마무리합니다.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Member Benefits Section -->
+    <section id="benefits" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-ocean-400">Member Benefits</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    등대독서회 회원만의 <span class="text-gradient-amber">특별한 지원 혜택</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    (주)제주비 사내 복지와 연계하여 회원 여러분이 오롯이 독서와 대화에 집중할 수 있도록 적극 지원합니다.
+                </p>
+            </div>
+
+            <!-- Benefits Cards -->
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Benefit 1 -->
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden border border-slate-800 hover:border-ocean-500/50 transition-all">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-ocean-500/10 rounded-full blur-2xl"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-ocean-500/10 border border-ocean-500/30 flex items-center justify-center text-ocean-400 text-3xl mb-6">
+                        📚
+                    </div>
+                    <span class="text-xs font-bold text-ocean-400">혜택 01</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-3">도서비 100% 전액 지원</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        월 1~2권의 지정 도서 구매 비용 전액을 사내 복지 예산으로 지원합니다. 부담 없이 마음껏 읽고 싶은 책을 수령하세요.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden border border-slate-800 hover:border-amber-400/50 transition-all">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-amber-400/10 rounded-full blur-2xl"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 text-3xl mb-6">
+                        🥪
+                    </div>
+                    <span class="text-xs font-bold text-amber-400">혜택 02</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-3">맛있는 점심 간식 제공</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        점심시간 모임인 만큼 프리미엄 샌드위치, 샐러드, 원두커피 및 건강 음료를 모임 시마다 무료로 풍성하게 정성껏 마련합니다.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden border border-slate-800 hover:border-emerald-400/50 transition-all">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-emerald-400/10 rounded-full blur-2xl"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-3xl mb-6">
+                        🏆
+                    </div>
+                    <span class="text-xs font-bold text-emerald-400">혜택 03</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-3">BEST 리뷰어 연말 시상</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        연말 사내 독서 서평 모음집 발간과 더불어, 우수 활동 회원 및 감명 깊은 서평 작성자에게 고급 문화상품권과 특별 포상을 증정합니다.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Book Lounge Section (Gemini API Integration) -->
+    <section id="ai-lounge" class="py-24 relative bg-navy-900/80 border-y border-slate-800/80 overflow-hidden">
+        <!-- Background Glows -->
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-10 w-80 h-80 bg-ocean-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-14">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-400 text-xs font-bold">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Gemini AI Powered
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    등대 <span class="text-gradient-amber">AI 북 라운지</span>
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    Gemini 3 Flash AI가 당신의 독서 모임 준비와 도서 선택을 스마트하게 도와드립니다.
+                </p>
+            </div>
+
+            <!-- Two Main AI Tools Grid -->
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left Tool: AI Discussion Question & Insight Generator -->
+                <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 border border-amber-400/30 shadow-2xl relative">
+                    <div class="flex items-center gap-3 pb-5 border-b border-slate-800">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-400/20 text-amber-400 border border-amber-400/40 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">AI 독서 발제문 & 추천 생성기</h3>
+                            <p class="text-xs text-slate-400">책 제목이나 주제를 입력하면 모임 토론 질문을 자동 생성합니다.</p>
+                        </div>
+                    </div>
+
+                    <form id="aiPromptForm" class="mt-6 space-y-4">
+                        <div>
+                            <label for="aiBookTopic" class="block text-xs font-bold text-slate-300 mb-1.5">
+                                도서명 또는 관심 분야 <span class="text-amber-400">*</span>
+                            </label>
+                            <input type="text" id="aiBookTopic" required placeholder="예: 리더의 질문법, 원씽, 서비스 기획, 인공지능 시대의 비즈니스"
+                                class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400">
+                        </div>
+
+                        <div>
+                            <label for="aiTargetRole" class="block text-xs font-bold text-slate-300 mb-1.5">
+                                관심 직무 또는 성장의 목적
+                            </label>
+                            <select id="aiTargetRole"
+                                class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+                                <option value="전사 공통 / 비즈니스 인사이트">전사 공통 / 비즈니스 인사이트</option>
+                                <option value="기획 & 마케팅 리더십">기획 & 마케팅 리더십</option>
+                                <option value="개발 & 기술 커뮤니케이션">개발 & 기술 커뮤니케이션</option>
+                                <option value="조직 관리 & 수평적 소통">조직 관리 & 수평적 소통</option>
+                                <option value="개인적 성장 & 인문학 교양">개인적 성장 & 인문학 교양</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" id="aiGenerateBtn"
+                            class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 text-navy-950 font-bold text-sm shadow-lg shadow-amber-400/20 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>AI 발제문 & 인사이트 생성</span>
+                        </button>
+                    </form>
+
+                    <!-- AI Output Box -->
+                    <div id="aiOutputBox" class="mt-6 p-5 rounded-2xl bg-navy-950/90 border border-slate-800 min-h-[180px] hidden text-xs leading-relaxed text-slate-300 space-y-3">
+                        <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                            <span class="font-bold text-amber-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-robot"></i> Gemini AI 생성 결과
+                            </span>
+                            <button id="copyAiOutput" class="text-[11px] text-slate-400 hover:text-white transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-copy"></i> 복사하기
+                            </button>
+                        </div>
+                        <div id="aiOutputContent" class="whitespace-pre-line text-slate-200"></div>
+                    </div>
+                </div>
+
+                <!-- Right Tool: AI Lighthouse Concierge (Q&A Chat) -->
+                <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 border border-ocean-500/30 shadow-2xl">
+                    <div class="flex items-center gap-3 pb-5 border-b border-slate-800">
+                        <div class="w-11 h-11 rounded-2xl bg-ocean-500/20 text-ocean-400 border border-ocean-500/40 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">AI 등대 매니저 Q&A</h3>
+                            <p class="text-xs text-slate-400">동호회 운영, 혜택, 독서 추천 등 무엇이든 물어보세요.</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Prompt Pills -->
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <button class="quick-prompt text-xs px-3 py-1.5 rounded-full bg-slate-800/80 hover:bg-ocean-500/20 hover:border-ocean-400 border border-slate-700 text-slate-300 transition-all">
+                            💡 이번 달 완독 못 해도 참여 가능한가요?
+                        </button>
+                        <button class="quick-prompt text-xs px-3 py-1.5 rounded-full bg-slate-800/80 hover:bg-ocean-500/20 hover:border-ocean-400 border border-slate-700 text-slate-300 transition-all">
+                            📚 도서비 지원 신청 방법은?
+                        </button>
+                        <button class="quick-prompt text-xs px-3 py-1.5 rounded-full bg-slate-800/80 hover:bg-ocean-500/20 hover:border-ocean-400 border border-slate-700 text-slate-300 transition-all">
+                            🥪 점심 식사는 제공되나요?
+                        </button>
+                    </div>
+
+                    <!-- Chat Messages Area -->
+                    <div id="chatHistory" class="mt-4 p-4 rounded-2xl bg-navy-950/80 border border-slate-800 h-64 overflow-y-auto space-y-3 text-xs">
+                        <!-- Default Welcome Bot Message -->
+                        <div class="flex items-start gap-2.5">
+                            <div class="w-7 h-7 rounded-lg bg-amber-400 text-navy-950 font-bold flex items-center justify-center text-xs flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-800/90 text-slate-200 max-w-[85%] leading-relaxed">
+                                안녕하세요! (주)제주비 등대독서회의 AI 매니저입니다. ⚓<br/>
+                                독서회 운영 안내, 모임 시간, 복지 혜택, 또는 추천 도서가 필요하시다면 언제든 질문해 주세요!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input Bar -->
+                    <form id="chatForm" class="mt-4 flex gap-2">
+                        <input type="text" id="chatInput" required placeholder="등대독서회에 대해 궁금한 점을 입력하세요..."
+                            class="flex-1 px-4 py-3 rounded-xl bg-navy-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:border-ocean-400 focus:outline-none">
+                        <button type="submit" id="chatSendBtn"
+                            class="px-5 py-3 rounded-xl bg-ocean-500 hover:bg-ocean-600 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating AI Widget Trigger -->
+    <a href="#ai-lounge" id="floatingAiBtn" aria-label="AI 북 라운지 이동"
+        class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-navy-950 shadow-2xl flex items-center justify-center text-xl hover:scale-110 active:scale-95 transition-all border-2 border-amber-300 light-glow group">
+        <i class="fa-solid fa-robot group-hover:rotate-12 transition-transform"></i>
+        <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-navy-950 animate-pulse"></span>
+    </a>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-navy-900/60 border-y border-slate-800/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Frequently Asked Questions</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    자주 묻는 질문 (FAQ)
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    궁금하신 사항을 확인해 보세요. 추가적인 질문은 모임장 이메일로 언제든 문의 가능합니다.
+                </p>
+            </div>
+
+            <!-- Accordion List -->
+            <div class="space-y-4">
+                
+                <!-- FAQ Item 1 -->
+                <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between text-white font-semibold text-base sm:text-lg focus:outline-none hover:text-amber-400 transition-colors">
+                        <span class="flex items-center gap-3">
+                            <span class="text-amber-400 font-extrabold text-xl">Q.</span>
+                            책을 완독하지 못해도 참석할 수 있나요?
+                        </span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-slate-400 transition-transform duration-300 text-sm"></i>
+                    </button>
+                    <div class="accordion-content px-6 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-slate-800/50 bg-navy-950/40">
+                        <div class="py-4">
+                            네, 물론입니다! 바쁜 업무 일정으로 완독을 못 하셨더라도 인상 깊었던 일부 장절만 읽고 참석하셔도 좋습니다. 다른 동료들의 다양한 발제와 대화를 듣는 것만으로도 충분히 풍성한 인사이트를 얻어 가실 수 있습니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between text-white font-semibold text-base sm:text-lg focus:outline-none hover:text-amber-400 transition-colors">
+                        <span class="flex items-center gap-3">
+                            <span class="text-amber-400 font-extrabold text-xl">Q.</span>
+                            특정 주차만 참석해도 괜찮나요?
+                        </span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-slate-400 transition-transform duration-300 text-sm"></i>
+                    </button>
+                    <div class="accordion-content px-6 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-slate-800/50 bg-navy-950/40">
+                        <div class="py-4">
+                            등대독서회는 임직원의 자율성을 존중합니다. 출장, 연차, 긴급 업무 등으로 인해 모임 참석이 어려운 주차는 자유롭게 스킵하실 수 있습니다. 다만 간식 및 좌석 준비를 위해 전날 사전 공유를 부탁드립니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between text-white font-semibold text-base sm:text-lg focus:outline-none hover:text-amber-400 transition-colors">
+                        <span class="flex items-center gap-3">
+                            <span class="text-amber-400 font-extrabold text-xl">Q.</span>
+                            지정도서는 어떤 기준으로 선정되나요?
+                        </span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-slate-400 transition-transform duration-300 text-sm"></i>
+                    </button>
+                    <div class="accordion-content px-6 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-slate-800/50 bg-navy-950/40">
+                        <div class="py-4">
+                            매달 말 회원들의 자유로운 도서 추천과 익명 투표를 거쳐 결정됩니다. 경영/비즈니스, 리더십, 인문학, 과학, 에세이 등 다양한 스펙트럼의 도서를 균형 있게 선정하여 읽고 있습니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between text-white font-semibold text-base sm:text-lg focus:outline-none hover:text-amber-400 transition-colors">
+                        <span class="flex items-center gap-3">
+                            <span class="text-amber-400 font-extrabold text-xl">Q.</span>
+                            도서 수령 및 지원절차는 어떻게 되나요?
+                        </span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-slate-400 transition-transform duration-300 text-sm"></i>
+                    </button>
+                    <div class="accordion-content px-6 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-slate-800/50 bg-navy-950/40">
+                        <div class="py-4">
+                            가입 신청서 제출 승인 후 사내 도서 구매 시스템을 통해 본인의 데스크 또는 등대 라운지로 도서가 바로 배송됩니다. 복잡한 영수증 정산 절차 없이 편리하게 수령 가능합니다.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Us / Apply Section -->
+    <section id="apply" class="py-24 relative overflow-hidden">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 border border-ocean-500/30 light-glow">
+                
+                <!-- Form Header -->
+                <div class="text-center space-y-3 mb-10">
+                    <span class="inline-block p-3 rounded-2xl bg-amber-400/10 text-amber-400 text-2xl mb-2">
+                        <i class="fa-solid fa-compass text-amber-400"></i>
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                        함께 길을 밝히러 가볼까요?
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        간단한 가입 신청서를 작성해 주시면 24시간 이내에 안내 메일을 드립니다.
+                    </p>
+                </div>
+
+                <!-- Application Form -->
+                <form id="membershipForm" class="space-y-6">
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <!-- 이름 -->
+                        <div class="space-y-2">
+                            <label for="userName" class="block text-xs font-bold text-slate-300 uppercase tracking-wider">
+                                이름 <span class="text-amber-400">*</span>
+                            </label>
+                            <input type="text" id="userName" required placeholder="예: 홍길동"
+                                class="w-full px-4 py-3.5 rounded-xl bg-navy-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all text-sm">
+                        </div>
+
+                        <!-- 이메일 -->
+                        <div class="space-y-2">
+                            <label for="userEmail" class="block text-xs font-bold text-slate-300 uppercase tracking-wider">
+                                사내 이메일 <span class="text-amber-400">*</span>
+                            </label>
+                            <input type="email" id="userEmail" required placeholder="예: user@jejubi.com"
+                                class="w-full px-4 py-3.5 rounded-xl bg-navy-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <!-- 소속부서 -->
+                        <div class="space-y-2">
+                            <label for="userDept" class="block text-xs font-bold text-slate-300 uppercase tracking-wider">
+                                소속부서 <span class="text-amber-400">*</span>
+                            </label>
+                            <input type="text" id="userDept" required placeholder="예: 서비스기획팀"
+                                class="w-full px-4 py-3.5 rounded-xl bg-navy-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all text-sm">
+                        </div>
+
+                        <!-- 직책 -->
+                        <div class="space-y-2">
+                            <label for="userRole" class="block text-xs font-bold text-slate-300 uppercase tracking-wider">
+                                직책 / 직급 <span class="text-amber-400">*</span>
+                            </label>
+                            <input type="text" id="userRole" required placeholder="예: 매니저 / 선임"
+                                class="w-full px-4 py-3.5 rounded-xl bg-navy-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all text-sm">
+                        </div>
+                    </div>
+
+                    <!-- 참가목적 -->
+                    <div class="space-y-2">
+                        <label for="userPurpose" class="block text-xs font-bold text-slate-300 uppercase tracking-wider">
+                            참가 목적 및 기대하는 바
+                        </label>
+                        <textarea id="userPurpose" rows="3" placeholder="등대독서회에서 읽고 싶은 책이나 얻고 싶은 인사이트를 자유롭게 적어주세요."
+                            class="w-full px-4 py-3.5 rounded-xl bg-navy-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all text-sm"></textarea>
+                    </div>
+
+                    <!-- 개인정보동의 -->
+                    <div class="pt-2">
+                        <label class="flex items-start gap-3 cursor-pointer group">
+                            <input type="checkbox" id="privacyAgree" required
+                                class="mt-1 w-4 h-4 rounded border-slate-700 bg-navy-900 text-amber-400 focus:ring-amber-400">
+                            <span class="text-xs text-slate-400 leading-relaxed group-hover:text-slate-300 transition-colors">
+                                [필수] (주)제주비 등대독서회 서비스 안내 및 도서 배송을 위한 개인정보 수집 및 이용에 동의합니다.
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit"
+                        class="w-full py-4 px-8 text-base font-bold text-navy-950 bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 rounded-2xl shadow-xl shadow-amber-400/20 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-sm"></i>
+                        가입신청서 제출하기
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 border-t border-slate-800 text-slate-400 text-sm">
+        <!-- Footer Top CTA Banner -->
+        <div class="border-b border-slate-800/80 py-12 bg-navy-900/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+                <h3 class="text-2xl font-bold text-white">등대독서회와 함께 책으로 연결되는 사내 문화를 만듭니다.</h3>
+                <p class="text-slate-400 max-w-xl mx-auto text-xs sm:text-sm">
+                    매주 금요일 2시간, 나를 밝히는 인문학적 성장 시간에 지금 합류하세요.
+                </p>
+            </div>
+        </div>
+
+        <!-- Main Footer Links & Info -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-3 gap-8 items-center text-center md:text-left">
+                
+                <!-- Left Brand -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-center md:justify-start gap-2 text-white font-extrabold text-lg">
+                        <svg class="w-5 h-5 text-amber-400 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2l-2 4h4l-2-4z"/>
+                            <path d="M9 6h6l1 6H8l1-6z"/>
+                            <path d="M8 12h8l1.5 8H6.5L8 12z"/>
+                            <path d="M5 20h14v2H5v-2z"/>
+                            <path d="M6 8l-3-1M18 8l3-1"/>
+                        </svg>
+                        등대독서회
+                    </div>
+                    <p class="text-xs text-slate-500">(주)제주비 사내 자율 독서 네트워크</p>
+                </div>
+
+                <!-- Center Info -->
+                <div class="text-xs text-slate-400 space-y-1">
+                    <p><strong class="text-slate-300">정기모임:</strong> 매주 금요일 11:00 ~ 13:00</p>
+                    <p><strong class="text-slate-300">모임장소:</strong> 본사 3층 등대 라운지</p>
+                </div>
+
+                <!-- Right Contact -->
+                <div class="text-xs text-slate-400 space-y-1 md:text-right">
+                    <p class="text-slate-300 font-semibold">문의처</p>
+                    <p>모임장 이메일: <a href="mailto:aiforu@gmail.com" class="text-amber-400 hover:underline">aiforu@gmail.com</a></p>
+                </div>
+
+            </div>
+
+            <!-- Copyright Line -->
+            <div class="mt-12 pt-6 border-t border-slate-900 text-center text-xs text-slate-600">
+                &copy; 2026 (주)제주비 등대독서회. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Submission Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 px-4">
+        <div class="glass-card rounded-3xl p-8 max-w-md w-full border border-emerald-500/30 text-center space-y-6 transform scale-95 transition-transform duration-300" id="modalContainer">
+            <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-2xl font-bold text-white">가입 신청 완료!</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    <strong id="modalName" class="text-amber-400">회원</strong>님의 등대독서회 가입 신청서가 성공적으로 접수되었습니다.
+                </p>
+            </div>
+            <div class="p-4 rounded-xl bg-navy-900 text-left text-xs space-y-1.5 text-slate-400 border border-slate-800">
+                <p><span class="text-slate-500">안내 메일:</span> <span id="modalEmail" class="text-slate-200"></span></p>
+                <p><span class="text-slate-500">소속 부서:</span> <span id="modalDept" class="text-slate-200"></span></p>
+                <p class="pt-2 text-[11px] text-emerald-400 font-medium">✨ 24시간 이내 모임장 승인 후 안내 메일이 발송됩니다.</p>
+            </div>
+            <button id="closeModalBtn" class="w-full py-3 px-6 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl text-sm transition-colors">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Interactive Handling
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu on link click
+            document.querySelectorAll('#mobileMenu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Accordion FAQ Toggle
+            const faqToggles = document.querySelectorAll('.faq-toggle');
+
+            faqToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const content = toggle.nextElementSibling;
+                    const icon = toggle.querySelector('.faq-icon');
+
+                    // Close all other accordions
+                    document.querySelectorAll('.accordion-content').forEach(item => {
+                        if (item !== content && item.classList.contains('open')) {
+                            item.classList.remove('open');
+                            const otherIcon = item.previousElementSibling.querySelector('.faq-icon');
+                            if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+                        }
+                    });
+
+                    // Toggle current
+                    content.classList.toggle('open');
+                    if (content.classList.contains('open')) {
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                });
+            });
+
+            // Navbar background style on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-xl', 'border-slate-800');
+                } else {
+                    navbar.classList.remove('shadow-xl');
+                }
+            });
+
+            // ⚠️ 구글 앱스스크립트 배포 후 발급받은 '웹 앱 URL' 연동
+            const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxiirVzUavuP4rtLTJj3qdcBLyjccBPh76U423NIsS4udEqlksA0Q6MR8QKIx1xbj3h/exec';
+
+            // Membership Form Submit Handling (No Alert window)
+            const form = document.getElementById('membershipForm');
+            const modal = document.getElementById('successModal');
+            const modalContainer = document.getElementById('modalContainer');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('userName').value;
+                const email = document.getElementById('userEmail').value;
+                const dept = document.getElementById('userDept').value;
+                const role = document.getElementById('userRole').value;
+                const purpose = document.getElementById('userPurpose').value;
+                const agree = document.getElementById('privacyAgree').checked;
+
+                // 제출 버튼 로딩 상태 표시
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalBtnContent = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> 저장 중...';
+
+                const payload = { name, email, dept, role, purpose, agree };
+
+                try {
+                    // 구글 앱스스크립트 URL이 설정된 경우 데이터 전송
+                    if (GAS_WEB_APP_URL && GAS_WEB_APP_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+                        await fetch(GAS_WEB_APP_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(payload)
+                        });
+                    }
+
+                    // Update Modal Content
+                    document.getElementById('modalName').textContent = name;
+                    document.getElementById('modalEmail').textContent = email;
+                    document.getElementById('modalDept').textContent = dept;
+
+                    // Show Modal smoothly
+                    modal.classList.remove('opacity-0', 'pointer-events-none');
+                    modalContainer.classList.remove('scale-95');
+                    modalContainer.classList.add('scale-100');
+
+                    // Reset Form
+                    form.reset();
+
+                } catch (err) {
+                    console.error('구글 시트 전송 오류:', err);
+                } finally {
+                    // 버튼 상태 원복
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnContent;
+                }
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modalContainer.classList.remove('scale-100');
+                modalContainer.classList.add('scale-95');
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModalBtn.click();
+                }
+            });
+
+            // ----------------------------------------------------
+            // 🤖 Gemini 3 Flash API Integration
+            // ----------------------------------------------------
+            const systemContext = `
+            당신은 (주)제주비의 사내 독서 네트워크인 '등대독서회'의 친절하고 지능적인 AI 매니저입니다.
+            [등대독서회 핵심 정보]
+            - 대상: (주)제주비 임직원 누구나
+            - 정기 모임: 매주 금요일 11:00 ~ 13:00 (주 1회, 점심 연계 2시간)
+            - 모임 장소: 본사 3층 사내 등대 라운지 (Lighthouse Lounge)
+            - 지원 혜택: 도서비 100% 전액지원 (월 1~2권), 고급 샌드위치/샐러드/음료 무료 제공, 연말 우수 서평 시상
+            - 모임 가이드: 완독을 하지 못했어도 부담 없이 참여 가능, 업무상 사정으로 특정 주차 참석 스킵 가능
+            - 문의 이메일: aiforu@gmail.com
+            
+            답변 시 따뜻하고 자상하며 격려하는 어조로 한국어로 작성하세요. 
+            `;
+
+            // Generic Gemini API Call with Exponential Backoff
+            async function callGeminiAPI(prompt, customSystemPrompt = systemContext) {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    systemInstruction: {
+                        parts: [{ text: customSystemPrompt }]
+                    }
+                };
+
+                let delay = 1000;
+                for (let attempt = 0; attempt < 3; attempt++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`API HTTP Error: ${response.status}`);
+                        }
+
+                        const data = await response.json();
+                        const resultText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (resultText) return resultText;
+                        throw new Error("Invalid response format");
+                    } catch (err) {
+                        if (attempt === 2) throw err;
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                    }
+                }
+            }
+
+            // 1) AI Discussion Question & Insight Generator
+            const aiPromptForm = document.getElementById('aiPromptForm');
+            const aiOutputBox = document.getElementById('aiOutputBox');
+            const aiOutputContent = document.getElementById('aiOutputContent');
+            const aiGenerateBtn = document.getElementById('aiGenerateBtn');
+            const copyAiOutput = document.getElementById('copyAiOutput');
+
+            aiPromptForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const topic = document.getElementById('aiBookTopic').value.trim();
+                const role = document.getElementById('aiTargetRole').value;
+
+                if (!topic) return;
+
+                aiGenerateBtn.disabled = true;
+                aiGenerateBtn.innerHTML = '<i class="fa-solid fa-circle-notch animate-spin"></i> Gemini 분석 중...';
+                aiOutputBox.classList.remove('hidden');
+                aiOutputContent.innerHTML = '<span class="text-amber-400 font-medium">✨ 도서와 주제를 바탕으로 발제문과 인사이트를 도출하고 있습니다...</span>';
+
+                const userPrompt = `
+                도서/주제: "${topic}"
+                목적/직무: "${role}"
+
+                다음 항목을 정돈된 가독성 좋은 형식으로 작성해 주세요:
+                1. 📖 [핵심 테마 요약] (2~3문장)
+                2. 💬 [등대독서회 토론용 핵심 발제 질문 3가지]
+                3. 💡 [(주)제주비 업무 및 삶 적용 가이드]
+                `;
+
+                try {
+                    const result = await callGeminiAPI(userPrompt);
+                    aiOutputContent.textContent = result;
+                } catch (error) {
+                    console.error("Gemini API Error:", error);
+                    aiOutputContent.textContent = "AI 분석 응답을 가져오는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+                } finally {
+                    aiGenerateBtn.disabled = false;
+                    aiGenerateBtn.innerHTML = '<i class="fa-solid fa-sparkles"></i> <span>AI 발제문 & 인사이트 생성</span>';
+                }
+            });
+
+            // Copy AI output
+            copyAiOutput.addEventListener('click', () => {
+                const textToCopy = aiOutputContent.textContent;
+                if (!textToCopy) return;
+
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = textToCopy;
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempTextArea);
+
+                copyAiOutput.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i> 복사됨!';
+                setTimeout(() => {
+                    copyAiOutput.innerHTML = '<i class="fa-solid fa-copy"></i> 복사하기';
+                }, 2000);
+            });
+
+            // 2) AI Chatbot Concierge
+            const chatForm = document.getElementById('chatForm');
+            const chatInput = document.getElementById('chatInput');
+            const chatHistory = document.getElementById('chatHistory');
+            const quickPrompts = document.querySelectorAll('.quick-prompt');
+
+            function appendChatMessage(sender, text) {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'flex items-start gap-2.5';
+
+                if (sender === 'user') {
+                    msgDiv.innerHTML = `
+                        <div class="ml-auto p-3 rounded-2xl bg-ocean-600 text-white max-w-[85%] leading-relaxed">
+                            ${escapeHtml(text)}
+                        </div>
+                    `;
+                } else {
+                    msgDiv.innerHTML = `
+                        <div class="w-7 h-7 rounded-lg bg-amber-400 text-navy-950 font-bold flex items-center justify-center text-xs flex-shrink-0 mt-0.5">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-800/90 text-slate-200 max-w-[85%] leading-relaxed whitespace-pre-line">
+                            ${escapeHtml(text)}
+                        </div>
+                    `;
+                }
+
+                chatHistory.appendChild(msgDiv);
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+            }
+
+            function escapeHtml(str) {
+                return str.replace(/[&<>"']/g, function(m) {
+                    return {
+                        '&': '&amp;',
+                        '<': '&lt;',
+                        '>': '&gt;',
+                        '"': '&quot;',
+                        "'": '&#039;'
+                    }[m];
+                });
+            }
+
+            async function handleChatSubmit(promptText) {
+                const query = promptText || chatInput.value.trim();
+                if (!query) return;
+
+                appendChatMessage('user', query);
+                if (!promptText) chatInput.value = '';
+
+                // Add loading indicator
+                const loadingDiv = document.createElement('div');
+                loadingDiv.id = 'chatLoading';
+                loadingDiv.className = 'flex items-center gap-2 text-slate-400 text-xs italic pl-9';
+                loadingDiv.innerHTML = '<i class="fa-solid fa-spinner animate-spin text-amber-400"></i> 등대 AI 매니저가 답변을 작성하는 중...';
+                chatHistory.appendChild(loadingDiv);
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+
+                try {
+                    const aiReply = await callGeminiAPI(query);
+                    const loader = document.getElementById('chatLoading');
+                    if (loader) loader.remove();
+                    appendChatMessage('bot', aiReply);
+                } catch (err) {
+                    const loader = document.getElementById('chatLoading');
+                    if (loader) loader.remove();
+                    appendChatMessage('bot', '죄송합니다. 일시적인 네트워크 오류가 발생했습니다. 다시 질문을 입력해 주세요.');
+                }
+            }
+
+            chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                handleChatSubmit();
+            });
+
+            quickPrompts.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const promptText = btn.textContent.trim().replace(/^[\s\S]*?\s/, '');
+                    handleChatSubmit(promptText);
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
